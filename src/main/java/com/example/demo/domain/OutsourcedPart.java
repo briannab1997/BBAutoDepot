@@ -16,6 +16,9 @@ public class OutsourcedPart extends Part {
     @Column(name = "max_inventory")
     private int maxInventory;
 
+    @Column(name = "inventory")
+    private int inventory;
+
     public OutsourcedPart() {
         super();
     }
@@ -44,5 +47,22 @@ public class OutsourcedPart extends Part {
 
     public void setMaxInventory(int maxInventory) {
         this.maxInventory = maxInventory;
+    }
+
+    public int getInventory() {
+        return inventory;
+    }
+
+    public void setInventory(int inventory) {
+        this.inventory = inventory;
+    }
+
+    public void validateInventory() {
+        if (this.inventory < this.minInventory) {
+            throw new IllegalArgumentException("Inventory is below the minimum limit.");
+        }
+        if (this.inventory > this.maxInventory) {
+            throw new IllegalArgumentException("Inventory exceeds the maximum limit.");
+        }
     }
 }

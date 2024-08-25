@@ -10,11 +10,9 @@
       <h1>Outsourced Parts</h1>
 
       <form
-        action="#"
         th:action="@{/showFormAddOutPart}"
         th:object="${outsourcedpart}"
         method="POST"
-        }
       >
         <p><input type="hidden" th:field="*{id}" /></p>
 
@@ -42,13 +40,43 @@
         <p>
           <input
             type="text"
-            th:field="*{inv}"
+            th:field="*{inventory}"
             placeholder="Inventory"
             class="form-control mb-4 col-4"
           />
         </p>
-        <p th:if="${#fields.hasErrors('inv')}" th:errors="*{inv}">
+        <p th:if="${#fields.hasErrors('inventory')}" th:errors="*{inventory}">
           Inventory Error
+        </p>
+
+        <p>
+          <input
+            type="text"
+            th:field="*{minInventory}"
+            placeholder="Minimum Inventory"
+            class="form-control mb-4 col-4"
+          />
+        </p>
+        <p
+          th:if="${#fields.hasErrors('minInventory')}"
+          th:errors="*{minInventory}"
+        >
+          Minimum Inventory Error
+        </p>
+
+        <p>
+          <input
+            type="text"
+            th:field="*{maxInventory}"
+            placeholder="Maximum Inventory"
+            class="form-control mb-4 col-4"
+          />
+        </p>
+        <p
+          th:if="${#fields.hasErrors('maxInventory')}"
+          th:errors="*{maxInventory}"
+        >
+          Maximum Inventory Error
         </p>
 
         <p>

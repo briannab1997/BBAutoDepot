@@ -11,29 +11,39 @@ public class InventoryService {
 
     @PostConstruct
     private void initInventory() {
-        parts.add(new Part("Brake Rotor", 29.99, 125, 10, 200));
-        parts.add(new Part("Oil Filter", 11.99, 200, 20, 300));
-        parts.add(new Part("Headlights", 39.99, 75, 5, 150));
-        parts.add(new Part("Air Filter", 16.99, 150, 10, 250));
-        parts.add(new Part("Tires", 75.99, 120, 5, 180));
+        parts.add(new Part("Brake Rotor", 29.99, 130, 10, 200));
+        parts.add(new Part("Oil Filter", 15.99, 200, 20, 300));
+        parts.add(new Part("Headlights", 59.99, 75, 10, 200));
+        parts.add(new Part("Air Filter", 19.99, 150, 10, 250));
+        parts.add(new Part("Tires", 75.99, 120, 10, 200));
     }
 
     public boolean buyPart(String partName) {
         for (Part part : parts) {
-            if (part.name.equals(partName) && part.inventory > part.minInventory) {
-                part.inventory--;
+            if (part.getName().equals(partName) && part.getInventory() > part.getMinInventory()) {
+                part.decrementInventory();
+                validateInventory(part);
                 return true;
             }
         }
         return false;
     }
 
+    private void validateInventory(Part part) {
+        if (part.getInventory() < part.getMinInventory()) {
+            throw new IllegalArgumentException("Inventory is lower than the minimum limit.");
+        }
+        if (part.getInventory() > part.getMaxInventory()) {
+            throw new IllegalArgumentException("Inventory exceeds the maximum limit.");
+        }
+    }
+
     public static class Part {
-        final String name;
-        final double price;
-        int inventory;
-        final int minInventory;
-        final int maxInventory;
+        private final String name;
+        private final double price;
+        private int inventory;
+        private final int minInventory;
+        private final int maxInventory;
 
         public Part(String name, double price, int inventory, int minInventory, int maxInventory) {
             this.name = name;
@@ -41,6 +51,26 @@ public class InventoryService {
             this.inventory = inventory;
             this.minInventory = minInventory;
             this.maxInventory = maxInventory;
+        }
+
+        public String getName() {
+            return name;
+        }
+
+        public int getInventory() {
+            return inventory;
+        }
+
+        public int getMinInventory() {
+            return minInventory;
+        }
+
+        public int getMaxInventory() {
+            return maxInventory;
+        }
+
+        public void decrementInventory() {
+            this.inventory--;
         }
     }
 }
