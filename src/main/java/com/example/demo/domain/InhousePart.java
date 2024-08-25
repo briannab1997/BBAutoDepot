@@ -1,27 +1,49 @@
 package com.example.demo.domain;
 
+import javax.persistence.Column;
 import javax.persistence.DiscriminatorValue;
 import javax.persistence.Entity;
 
-/**
- *
- *
- *
- *
- */
+
 @Entity
 @DiscriminatorValue("1")
-public class InhousePart extends Part{
-    int partId;
+public class InhousePart extends Part {
+    @Column(name = "part_id")
+    private int partId;
+
+    @Column(name = "min_inventory")
+    private int minInventory;
+
+    @Column(name = "max_inventory")
+    private int maxInventory;
 
     public InhousePart() {
     }
 
+    // partID
     public int getPartId() {
         return partId;
     }
 
     public void setPartId(int partId) {
         this.partId = partId;
+    }
+
+    // minInventory
+    public int getMinInventory() {
+        return minInventory;
+    }
+
+    public void setMinInventory(int minInventory) {
+        this.minInventory = minInventory;
+    }
+
+    // maxInventory
+    public int getMaxInventory() {
+        return maxInventory;
+    }
+
+    public void setMaxInventory(int maxInventory) {
+        this.maxInventory = maxInventory;
     }
 }

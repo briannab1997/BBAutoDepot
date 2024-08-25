@@ -11,17 +11,17 @@ public class InventoryService {
 
     @PostConstruct
     private void initInventory() {
-        parts.add(new Part("Brake Rotor", 29.99, 125));
-        parts.add(new Part("Oil Filter", 15.99, 200));
-        parts.add(new Part("Headlights", 59.99, 75));
-        parts.add(new Part("Air Filter", 19.99, 150));
-        parts.add(new Part("Tires", 75.99, 120));
+        parts.add(new Part("Brake Rotor", 29.99, 125, 10, 200));
+        parts.add(new Part("Oil Filter", 11.99, 200, 20, 300));
+        parts.add(new Part("Headlights", 39.99, 75, 5, 150));
+        parts.add(new Part("Air Filter", 16.99, 150, 10, 250));
+        parts.add(new Part("Tires", 75.99, 120, 5, 180));
     }
 
     public boolean buyPart(String partName) {
         for (Part part : parts) {
-            if (part.getName().equals(partName) && part.getInventory() > 0) {
-                part.decrementInventory();
+            if (part.name.equals(partName) && part.inventory > part.minInventory) {
+                part.inventory--;
                 return true;
             }
         }
@@ -29,39 +29,18 @@ public class InventoryService {
     }
 
     public static class Part {
-        private final String name;
-        private final double price;
-        private int inventory;
+        final String name;
+        final double price;
+        int inventory;
+        final int minInventory;
+        final int maxInventory;
 
-        public Part(String name, double price, int inventory) {
+        public Part(String name, double price, int inventory, int minInventory, int maxInventory) {
             this.name = name;
             this.price = price;
             this.inventory = inventory;
-        }
-
-        public String getName() {
-            return name;
-        }
-
-        public int getInventory() {
-            return inventory;
-        }
-
-        public void decrementInventory() {
-            this.inventory--;
-        }
-
-        @Override
-        public boolean equals(Object o) {
-            if (this == o) return true;
-            if (o == null || getClass() != o.getClass()) return false;
-            Part part = (Part) o;
-            return name.equals(part.name);
-        }
-
-        @Override
-        public int hashCode() {
-            return name.hashCode();
+            this.minInventory = minInventory;
+            this.maxInventory = maxInventory;
         }
     }
 }
