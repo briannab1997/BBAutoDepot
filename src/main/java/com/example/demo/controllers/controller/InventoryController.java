@@ -23,19 +23,19 @@ public class InventoryController {
         return ResponseEntity.ok("{\"success\":" + success + "}");
     }
 
-    @GetMapping("/showFormAddInPart")
+    @GetMapping("/addInhousePartForm")
     public String showFormAddInPart(Model model) {
         model.addAttribute("inhousepart", new InventoryService.Part("", 0.0, 0, 0, 0));
         return "InhousePartForm";
     }
 
-    @PostMapping("/showFormAddInPart")
+    @PostMapping("/addInhousePart")
     public String addInhousePart(@RequestParam("name") String name, @RequestParam("price") double price,
                                  @RequestParam("inventory") int inventory, @RequestParam("minInventory") int minInventory,
                                  @RequestParam("maxInventory") int maxInventory, Model model) {
         try {
             InventoryService.Part part = new InventoryService.Part(name, price, inventory, minInventory, maxInventory);
-            inventoryService.buyPart(part.getName());
+            part.validateInventory();
             return "redirect:/success";
         } catch (IllegalArgumentException e) {
             model.addAttribute("error", e.getMessage());
@@ -43,19 +43,19 @@ public class InventoryController {
         }
     }
 
-    @GetMapping("/showFormAddOutPart")
+    @GetMapping("/addOutsourcedPartForm")
     public String showFormAddOutPart(Model model) {
         model.addAttribute("outsourcedpart", new InventoryService.Part("", 0.0, 0, 0, 0));
         return "OutsourcedPartForm";
     }
 
-    @PostMapping("/showFormAddOutPart")
+    @PostMapping("/addOutsourcedPart")
     public String addOutsourcedPart(@RequestParam("name") String name, @RequestParam("price") double price,
                                     @RequestParam("inventory") int inventory, @RequestParam("minInventory") int minInventory,
                                     @RequestParam("maxInventory") int maxInventory, Model model) {
         try {
             InventoryService.Part part = new InventoryService.Part(name, price, inventory, minInventory, maxInventory);
-            inventoryService.buyPart(part.getName());
+            part.validateInventory();
             return "redirect:/success";
         } catch (IllegalArgumentException e) {
             model.addAttribute("error", e.getMessage());
