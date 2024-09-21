@@ -1,0 +1,15 @@
+<!doctype html>
+<html xmlns:th="http://www.thymeleaf.org">
+  <head>
+    <title>Delete Page</title>
+  </head>
+  <body>
+    <h1>Delete Part</h1>
+    <form action="#" th:action="@{/delete}" method="post">
+      <label for="partId">Part ID:</label>
+      <input type="text" id="partId" name="partId" required />
+      <button type="submit">Delete Part</button>
+    </form>
+    <a th:href="@{/}">Home</a>
+  </body>
+</html>
