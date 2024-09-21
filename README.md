@@ -5,7 +5,8 @@ Brianna Brockington
 Student ID: 011771757
 README: AutoDepot America
 
-Welcome to Java Frameworks! This project involves the creation and display of an inventory webpage for AutoDepot America, a company specializing in providing elite-level auto parts.
+This project details the creation and display of an inventory webpage for AutoDepot America, a company specializing in providing elite-level auto parts.
+
 Summary of Changes:
 
 C. Creating Simple Inventory Management System
