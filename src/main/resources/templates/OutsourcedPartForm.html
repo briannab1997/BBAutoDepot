@@ -1,96 +1,98 @@
 <!doctype html>
-<html lang="en">
-  <html xmlns:th="https://www.thymeleaf.org">
-    <head>
-      <meta charset="UTF-8" />
-      <title>Outsourced Parts Form</title>
-      <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
-    </head>
-    <body>
-      <h1>Outsourced Parts</h1>
-
-      <form
-        th:action="@{/showFormAddOutPart}"
-        th:object="${outsourcedpart}"
-        method="POST"
+<html lang="en" xmlns:th="https://www.thymeleaf.org">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Outsourced Part Form</title>
+  </head>
+  <body>
+    <h1>Outsourced Part</h1>
+    <form
+      action="#"
+      th:action="@{/showFormAddOutPart}"
+      th:object="${outsourcedpart}"
+      method="POST"
+    >
+      <div class="error-message" th:if="${errorMessage}">
+        <p th:text="${errorMessage}"></p>
+      </div>
+      <p><input type="hidden" th:field="*{id}" /></p>
+      <p>
+        <input
+          type="text"
+          th:field="*{name}"
+          placeholder="Name"
+          class="form-control mb-4 col-4"
+        />
+      </p>
+      <p>
+        <input
+          type="text"
+          th:field="*{price}"
+          placeholder="Price"
+          class="form-control mb-4 col-4"
+        />
+      </p>
+      <p th:if="${#fields.hasErrors('price')}" th:errors="*{price}">
+        Price Error
+      </p>
+      <p>
+        <input
+          type="text"
+          th:field="*{inventory}"
+          placeholder="Inventory"
+          class="form-control mb-4 col-4"
+        />
+      </p>
+      <p th:if="${#fields.hasErrors('inventory')}" th:errors="*{inventory}">
+        Inventory Error
+      </p>
+      <p>
+        <input
+          type="text"
+          th:field="*{minInventory}"
+          placeholder="Minimum Inventory"
+          class="form-control mb-4 col-4"
+        />
+      </p>
+      <p
+        th:if="${#fields.hasErrors('minInventory')}"
+        th:errors="*{minInventory}"
       >
-        <p><input type="hidden" th:field="*{id}" /></p>
-
-        <p>
-          <input
-            type="text"
-            th:field="*{name}"
-            placeholder="Name"
-            class="form-control mb-4 col-4"
-          />
-        </p>
-
-        <p>
-          <input
-            type="text"
-            th:field="*{price}"
-            placeholder="Price"
-            class="form-control mb-4 col-4"
-          />
-        </p>
-        <p th:if="${#fields.hasErrors('price')}" th:errors="*{price}">
-          Price Error
-        </p>
-
-        <p>
-          <input
-            type="text"
-            th:field="*{inventory}"
-            placeholder="Inventory"
-            class="form-control mb-4 col-4"
-          />
-        </p>
-        <p th:if="${#fields.hasErrors('inventory')}" th:errors="*{inventory}">
-          Inventory Error
-        </p>
-
-        <p>
-          <input
-            type="text"
-            th:field="*{minInventory}"
-            placeholder="Minimum Inventory"
-            class="form-control mb-4 col-4"
-          />
-        </p>
-        <p
-          th:if="${#fields.hasErrors('minInventory')}"
-          th:errors="*{minInventory}"
-        >
-          Minimum Inventory Error
-        </p>
-
-        <p>
-          <input
-            type="text"
-            th:field="*{maxInventory}"
-            placeholder="Maximum Inventory"
-            class="form-control mb-4 col-4"
-          />
-        </p>
-        <p
-          th:if="${#fields.hasErrors('maxInventory')}"
-          th:errors="*{maxInventory}"
-        >
-          Maximum Inventory Error
-        </p>
-
-        <p>
-          <input
-            type="text"
-            th:field="*{companyName}"
-            placeholder="Company Name"
-            class="form-control mb-4 col-4"
-          />
-        </p>
-
-        <p><input type="submit" value="Submit" /></p>
-      </form>
-      <a href="http://localhost:8080/">Back to Main Screen</a>
-    </body>
-  </html>
+        Minimum Inventory Error
+      </p>
+      <p>
+        <input
+          type="text"
+          th:field="*{maxInventory}"
+          placeholder="Maximum Inventory"
+          class="form-control mb-4 col-4"
+        />
+      </p>
+      <p
+        th:if="${#fields.hasErrors('maxInventory')}"
+        th:errors="*{maxInventory}"
+      >
+        Maximum Inventory Error
+      </p>
+      <p>
+        <input
+          type="text"
+          th:field="*{companyName}"
+          placeholder="Company Name"
+          class="form-control mb-4 col-4"
+        />
+      </p>
+      <div th:if="${#fields.hasErrors()}">
+        <ul>
+          <li
+            th:each="err : ${#fields.allErrors()}"
+            th:text="${err}"
+            class="error"
+          ></li>
+        </ul>
+      </div>
+      <p><input type="submit" value="Submit" /></p>
+    </form>
+    <p><a href="http://localhost:8080/">Home</a></p>
+  </body>
 </html>

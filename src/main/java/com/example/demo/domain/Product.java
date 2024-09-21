@@ -1,57 +1,31 @@
 package com.example.demo.domain;
 
-import com.example.demo.validators.ValidEnufParts;
-import com.example.demo.validators.ValidProductPrice;
-
-import javax.persistence.*;
-import javax.validation.constraints.Min;
-import java.io.Serializable;
-import java.util.HashSet;
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.ManyToMany;
 import java.util.Set;
+import java.util.Objects;
 
-/**
- *
- *
- *
- *
- */
 @Entity
-@Table(name="Products")
-@ValidProductPrice
-@ValidEnufParts
-public class Product implements Serializable {
+public class Product {
     @Id
-    @GeneratedValue(strategy = GenerationType.AUTO)
-    long id;
-    String name;
-    @Min(value = 0, message = "Price value must be positive")
-    double price;
-    @Min(value = 0, message = "Inventory value must be positive")
-    int inv;
-    @ManyToMany(cascade=CascadeType.ALL, mappedBy = "products")
-    Set<Part> parts= new HashSet<>();
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
 
-    public Product() {
-    }
+    private String name;
+    private double price;
+    private Integer inventory;
 
-    public Product(String name, double price, int inv) {
-        this.name = name;
-        this.price = price;
-        this.inv = inv;
-    }
+    @ManyToMany
+    private Set<Part> parts;
 
-    public Product(long id, String name, double price, int inv) {
-        this.id = id;
-        this.name = name;
-        this.price = price;
-        this.inv = inv;
-    }
-
-    public long getId() {
+    public Long getId() {
         return id;
     }
 
-    public void setId(long id) {
+    public void setId(Long id) {
         this.id = id;
     }
 
@@ -71,12 +45,12 @@ public class Product implements Serializable {
         this.price = price;
     }
 
-    public int getInv() {
-        return inv;
+    public Integer getInventory() {
+        return inventory;
     }
 
-    public void setInv(int inv) {
-        this.inv = inv;
+    public void setInventory(Integer inventory) {
+        this.inventory = inventory;
     }
 
     public Set<Part> getParts() {
@@ -87,21 +61,26 @@ public class Product implements Serializable {
         this.parts = parts;
     }
 
-    public String toString(){
-        return this.name;
-    }
     @Override
     public boolean equals(Object o) {
         if (this == o) return true;
         if (o == null || getClass() != o.getClass()) return false;
-
         Product product = (Product) o;
-
-        return id == product.id;
+        return Double.compare(product.price, price) == 0 &&
+                Objects.equals(id, product.id) &&
+                Objects.equals(name, product.name) &&
+                Objects.equals(inventory, product.inventory) &&
+                Objects.equals(parts, product.parts);
     }
 
     @Override
     public int hashCode() {
-        return (int) (id ^ (id >>> 32));
+        return Objects.hash(id, name, price, inventory, parts);
+    }
+
+    @Override
+    public String toString() {
+        return String.format("Product{id=%d, name='%s', price=%.2f, inventory=%d, parts=%s}",
+                id, name, price, inventory, parts);
     }
 }

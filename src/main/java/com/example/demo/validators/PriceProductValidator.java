@@ -1,43 +1,21 @@
 package com.example.demo.validators;
 
-import com.example.demo.domain.Part;
 import com.example.demo.domain.Product;
-import com.example.demo.service.ProductService;
-import com.example.demo.service.ProductServiceImpl;
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.context.ApplicationContext;
+import jakarta.validation.ConstraintValidator;
+import jakarta.validation.ConstraintValidatorContext;
 
-import javax.validation.ConstraintValidator;
-import javax.validation.ConstraintValidatorContext;
-
-public class PriceProductValidator implements ConstraintValidator<ValidProductPrice, Product> {
-
-    @Autowired
-    private ApplicationContext context;
-
-    public static ApplicationContext myContext;
+public class PriceProductValidator implements ConstraintValidator<PriceProduct, Product> {
 
     @Override
-    public void initialize(ValidProductPrice constraintAnnotation) {
-        ConstraintValidator.super.initialize(constraintAnnotation);
+    public void initialize(PriceProduct constraintAnnotation) {
     }
 
     @Override
-    public boolean isValid(Product product, ConstraintValidatorContext constraintValidatorContext) {
-        if (context == null) return true;
-        myContext = context;
-
-        ProductService repo = myContext.getBean(ProductServiceImpl.class);
-        double totalPartPrice = 0;
-
-        if (product.getId() != 0) {
-            Product existingProduct = repo.findById((int) product.getId());
-            for (Part part : existingProduct.getParts()) {
-                totalPartPrice += part.getPrice();
-            }
-            return product.getPrice() >= totalPartPrice;
+    public boolean isValid(Product product, ConstraintValidatorContext context) {
+        if (product == null) {
+            return false;
         }
 
-        return true;
+        return product.getPrice() > 0;
     }
 }

@@ -1,41 +1,33 @@
 package com.example.demo.repositories;
 
 import com.example.demo.domain.InhousePart;
-import com.example.demo.service.PartServiceImpl;
-import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.boot.test.autoconfigure.orm.jpa.DataJpaTest;
 
-import java.util.ArrayList;
-import java.util.List;
+import static org.assertj.core.api.Assertions.assertThat;
 
-import static org.junit.jupiter.api.Assertions.*;
-import static org.mockito.Mockito.mock;
-import static org.mockito.Mockito.when;
+@DataJpaTest
+public class InhousePartRepositoryTest {
 
-/**
- * Project: demo
- * Package: com.example.demo.repositories
- * <p>
- * User: carolyn.sher
- * Date: 5/3/2022
- * Time: 11:33 AM
- * <p>
- * Created with IntelliJ IDEA
- * To change this template use File | Settings | File Templates.
- */
-class InhousePartRepositoryTest {
-    InhousePartRepository inhousePartRepository;
-    @BeforeEach
-    void setUp() {
-        inhousePartRepository=mock(InhousePartRepository.class);
-    }
+    @Autowired
+    private InhousePartRepository repository;
+
     @Test
-    void findAll() {
-        InhousePart part=new InhousePart();
-        List partData=new ArrayList();
-        partData.add(part);
-        when(inhousePartRepository.findAll()).thenReturn(partData);
-        List<InhousePart> parts=(List<InhousePart>)inhousePartRepository.findAll();
-        assertEquals(partData.size(),1);
+    public void testSaveAndFind() {
+        InhousePart part = new InhousePart();
+        part.setName("Test Part");
+        part.setPrice(10.0);
+        part.setInventory(100);
+        part.setMinInventory(10);
+        part.setMaxInventory(200);
+        part.setManufacturer("Test Manufacturer");
+
+        repository.save(part);
+
+        InhousePart foundPart = repository.findById(part.getId()).orElse(null);
+        assertThat(foundPart).isNotNull();
+        assertThat(foundPart.getName()).isEqualTo("Test Part");
+        assertThat(foundPart.getManufacturer()).isEqualTo("Test Manufacturer");
     }
 }

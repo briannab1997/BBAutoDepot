@@ -5,35 +5,27 @@ import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
-/**
- * Project: demoDarbyFrameworks2-master
- * Package: com.example.demo.domain
- * <p>
- * User: carolyn.sher
- * Date: 6/24/2022
- * Time: 3:45 PM
- * <p>
- * Created with IntelliJ IDEA
- * To change this template use File | Settings | File Templates.
- */
 class InhousePartTest {
-    InhousePart ip;
+
+    private InhousePart part;
+
     @BeforeEach
     void setUp() {
-        ip= new InhousePart();
+        part = new InhousePart();
+        part.setId(1L);
+        part.setName("test inhouse part");
+        part.setPrice(0.0);
+        part.setInventory(0);
+        part.setMinInventory(0);
+        part.setMaxInventory(0);
+        part.setPartType("InHouse");
+        part.setManufacturer("test manufacturer");
     }
 
     @Test
-    void getPartId() {
-        int idValue=4;
-        ip.setPartId(idValue);
-        assertEquals(ip.getPartId(), idValue);
-    }
-
-    @Test
-    void setPartId() {
-        int idValue=4;
-        ip.setPartId(idValue);
-        assertEquals(ip.getPartId(), idValue);
+    void testToString() {
+        String expected = "InhousePart{manufacturer='test manufacturer', Part{id=1, name='test inhouse part', price=0.0, inventory=0, minInventory=0, maxInventory=0, partType='InHouse'}}";
+        String actual = part.toString();
+        assertEquals(expected, actual);
     }
 }

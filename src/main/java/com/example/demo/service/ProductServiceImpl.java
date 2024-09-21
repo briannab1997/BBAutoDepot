@@ -1,8 +1,6 @@
 package com.example.demo.service;
 
-import com.example.demo.domain.Part;
 import com.example.demo.domain.Product;
-import com.example.demo.repositories.PartRepository;
 import com.example.demo.repositories.ProductRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
@@ -10,18 +8,12 @@ import org.springframework.stereotype.Service;
 import java.util.List;
 import java.util.Optional;
 
-/**
- *
- *
- *
- *
- */
 @Service
-public class ProductServiceImpl implements ProductService{
-    private ProductRepository productRepository;
+public class ProductServiceImpl implements ProductService {
+
+    private final ProductRepository productRepository;
 
     @Autowired
-
     public ProductServiceImpl(ProductRepository productRepository) {
         this.productRepository = productRepository;
     }
@@ -32,36 +24,29 @@ public class ProductServiceImpl implements ProductService{
     }
 
     @Override
-    public Product findById(int theId) {
-        Long theIdl=(long)theId;
-        Optional<Product> result = productRepository.findById(theIdl);
-
-        Product theProduct = null;
+    public Product findById(Long id) {
+        Optional<Product> result = productRepository.findById(id);
 
         if (result.isPresent()) {
-            theProduct = result.get();
+            return result.get();
+        } else {
+            throw new RuntimeException("Did not find product id - " + id);
         }
-        else {
-            // we didn't find the product id
-            throw new RuntimeException("Did not find part id - " + theId);
-        }
-
-        return theProduct;
     }
 
     @Override
-    public void save(Product theProduct) {
-        productRepository.save(theProduct);
-
+    public void save(Product product) {
+        productRepository.save(product);
     }
 
     @Override
-    public void deleteById(int theId) {
-        Long theIdl=(long)theId;
-        productRepository.deleteById(theIdl);
+    public void deleteById(Long id) {
+        productRepository.deleteById(id);
     }
-    public List<Product> listAll(String keyword){
-        if(keyword !=null){
+
+    @Override
+    public List<Product> listAll(String keyword) {
+        if (keyword != null) {
             return productRepository.search(keyword);
         }
         return (List<Product>) productRepository.findAll();

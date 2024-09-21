@@ -5,18 +5,13 @@ import com.example.demo.repositories.OutsourcedPartRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
+import java.util.ArrayList;
 import java.util.List;
-import java.util.Optional;
 
-/**
- *
- *
- *
- *
- */
 @Service
-public class OutsourcedPartServiceImpl implements OutsourcedPartService{
-    private OutsourcedPartRepository partRepository;
+public class OutsourcedPartServiceImpl implements OutsourcedPartService {
+
+    private final OutsourcedPartRepository partRepository;
 
     @Autowired
     public OutsourcedPartServiceImpl(OutsourcedPartRepository partRepository) {
@@ -25,38 +20,21 @@ public class OutsourcedPartServiceImpl implements OutsourcedPartService{
 
     @Override
     public List<OutsourcedPart> findAll() {
-        return (List<OutsourcedPart>) partRepository.findAll();
+        return new ArrayList<>((List<OutsourcedPart>) partRepository.findAll());
     }
 
     @Override
-    public OutsourcedPart findById(int theId) {
-        Long theIdl=(long)theId;
-        Optional<OutsourcedPart> result = partRepository.findById(theIdl);
-
-        OutsourcedPart thePart = null;
-
-        if (result.isPresent()) {
-            thePart = result.get();
-        }
-        else {
-            // we didn't find the OutSourced id
-            //throw new RuntimeException("Did not find part id - " + theId);
-            return null;
-        }
-
-        return thePart;
+    public OutsourcedPart findById(Long id) {
+        return partRepository.findById(id).orElse(null);
     }
 
     @Override
-    public void save(OutsourcedPart thePart) {
-        partRepository.save(thePart);
-
+    public void save(OutsourcedPart part) {
+        partRepository.save(part);
     }
 
     @Override
-    public void deleteById(int theId) {
-        Long theIdl=(long)theId;
-        partRepository.deleteById(theIdl);
+    public void deleteById(Long id) {
+        partRepository.deleteById(id);
     }
-
 }

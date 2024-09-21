@@ -1,68 +1,28 @@
 package com.example.demo.domain;
 
-import javax.persistence.Column;
-import javax.persistence.DiscriminatorValue;
-import javax.persistence.Entity;
+import jakarta.persistence.DiscriminatorValue;
+import jakarta.persistence.Entity;
 
 @Entity
-@DiscriminatorValue("1")
+@DiscriminatorValue("InHouse")
 public class InhousePart extends Part {
-    @Column(name = "part_id")
-    private int partId;
 
-    @Column(name = "min_inventory")
-    private int minInventory;
-
-    @Column(name = "max_inventory")
-    private int maxInventory;
-
-    @Column(name = "inventory")
-    private int inventory;
+    private String manufacturer;
 
     public InhousePart() {
+        setPartType("InHouse");
     }
 
-    // partID
-    public int getPartId() {
-        return partId;
+    public String getManufacturer() {
+        return manufacturer;
     }
 
-    public void setPartId(int partId) {
-        this.partId = partId;
+    public void setManufacturer(String manufacturer) {
+        this.manufacturer = manufacturer;
     }
 
-    // minInventory
-    public int getMinInventory() {
-        return minInventory;
-    }
-
-    public void setMinInventory(int minInventory) {
-        this.minInventory = minInventory;
-    }
-
-    // maxInventory
-    public int getMaxInventory() {
-        return maxInventory;
-    }
-
-    public void setMaxInventory(int maxInventory) {
-        this.maxInventory = maxInventory;
-    }
-
-    public int getInventory() {
-        return inventory;
-    }
-
-    public void setInventory(int inventory) {
-        this.inventory = inventory;
-    }
-
-    public void validateInventory() {
-        if (this.inventory < this.minInventory) {
-            throw new IllegalArgumentException("Inventory is lower than the minimum limit.");
-        }
-        if (this.inventory > this.maxInventory) {
-            throw new IllegalArgumentException("Inventory exceeds the maximum limit.");
-        }
+    @Override
+    public String toString() {
+        return String.format("InhousePart{manufacturer='%s', %s}", manufacturer, super.toString());
     }
 }

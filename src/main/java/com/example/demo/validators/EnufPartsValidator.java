@@ -1,42 +1,20 @@
 package com.example.demo.validators;
 
-import com.example.demo.domain.Part;
 import com.example.demo.domain.Product;
-import com.example.demo.service.ProductService;
-import com.example.demo.service.ProductServiceImpl;
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.context.ApplicationContext;
+import jakarta.validation.ConstraintValidator;
+import jakarta.validation.ConstraintValidatorContext;
 
-import javax.validation.ConstraintValidator;
-import javax.validation.ConstraintValidatorContext;
-
-public class EnufPartsValidator implements ConstraintValidator<ValidEnufParts, Product> {
-
-    @Autowired
-    private ApplicationContext context;
-
-    public static ApplicationContext myContext;
+public class EnufPartsValidator implements ConstraintValidator<EnufParts, Product> {
 
     @Override
-    public void initialize(ValidEnufParts constraintAnnotation) {
-        ConstraintValidator.super.initialize(constraintAnnotation);
+    public void initialize(EnufParts constraintAnnotation) {
     }
 
     @Override
-    public boolean isValid(Product product, ConstraintValidatorContext constraintValidatorContext) {
-        if (context == null) return true;
-        myContext = context;
-
-        ProductService repo = myContext.getBean(ProductServiceImpl.class);
-        if (product.getId() != 0) {
-            Product existingProduct = repo.findById((int) product.getId());
-            for (Part part : existingProduct.getParts()) {
-                int remainingInventory = part.getInv() - (product.getInv() - existingProduct.getInv());
-                if (remainingInventory < 0) {
-                    return false;
-                }
-            }
+    public boolean isValid(Product product, ConstraintValidatorContext context) {
+        if (product == null) {
+            return false;
         }
-        return true;
+        return product.getPrice() > 0;
     }
 }

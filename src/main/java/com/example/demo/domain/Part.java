@@ -1,60 +1,46 @@
 package com.example.demo.domain;
 
-import com.example.demo.validators.ValidDeletePart;
+import jakarta.persistence.Column;
+import jakarta.persistence.DiscriminatorColumn;
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.Inheritance;
+import jakarta.persistence.InheritanceType;
 
-import javax.persistence.*;
-import javax.validation.constraints.Min;
-import java.io.Serializable;
-import java.util.HashSet;
-import java.util.Set;
-
-/**
- *
- *
- *
- *
- */
 @Entity
-@ValidDeletePart
 @Inheritance(strategy = InheritanceType.SINGLE_TABLE)
-@DiscriminatorColumn(name="part_type",discriminatorType = DiscriminatorType.INTEGER)
-@Table(name="Parts")
-public abstract class Part implements Serializable {
+@DiscriminatorColumn(name = "dtype")
+public abstract class Part {
+
     @Id
-    @GeneratedValue(strategy = GenerationType.AUTO)
-    long id;
-    String name;
-    @Min(value = 0, message = "Price value must be positive")
-    double price;
-    @Min(value = 0, message = "Inventory value must be positive")
-    int inv;
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
 
-    @ManyToMany
-    @JoinTable(name="product_part", joinColumns = @JoinColumn(name="part_id"),
-            inverseJoinColumns=@JoinColumn(name="product_id"))
-    Set<Product> products= new HashSet<>();
+    @Column(nullable = false)
+    private String name;
 
-    public Part() {
-    }
+    @Column(nullable = false)
+    private double price;
 
-    public Part(String name, double price, int inv) {
-        this.name = name;
-        this.price = price;
-        this.inv = inv;
-    }
+    @Column(nullable = true)
+    private Integer inventory;
 
-    public Part(long id, String name, double price, int inv) {
-        this.id = id;
-        this.name = name;
-        this.price = price;
-        this.inv = inv;
-    }
+    @Column(nullable = true)
+    private Integer minInventory;
 
-    public long getId() {
+    @Column(nullable = true)
+    private Integer maxInventory;
+
+    @Column(name = "part_type", nullable = false)
+    private String partType;
+
+    public Long getId() {
         return id;
     }
 
-    public void setId(long id) {
+    public void setId(Long id) {
         this.id = id;
     }
 
@@ -74,37 +60,60 @@ public abstract class Part implements Serializable {
         this.price = price;
     }
 
-    public int getInv() {
-        return inv;
+    public Integer getInventory() {
+        return inventory;
     }
 
-    public void setInv(int inv) {
-        this.inv = inv;
+    public void setInventory(Integer inventory) {
+        if (minInventory != null && inventory < minInventory) {
+            throw new IllegalArgumentException("Inventory cannot be less than the minimum inventory.");
+        }
+        if (maxInventory != null && inventory > maxInventory) {
+            throw new IllegalArgumentException("Inventory cannot exceed the maximum inventory.");
+        }
+        this.inventory = inventory;
     }
 
-    public Set<Product> getProducts() {
-        return products;
+    public Integer getMinInventory() {
+        return minInventory;
     }
 
-    public void setProducts(Set<Product> products) {
-        this.products = products;
+    public void setMinInventory(Integer minInventory) {
+        this.minInventory = minInventory;
     }
 
-    public String toString(){
-        return this.name;
+    public Integer getMaxInventory() {
+        return maxInventory;
     }
+
+    public void setMaxInventory(Integer maxInventory) {
+        this.maxInventory = maxInventory;
+    }
+
+    public String getPartType() {
+        return partType;
+    }
+
+    public void setPartType(String partType) {
+        this.partType = partType;
+    }
+
     @Override
-    public boolean equals(Object o) {
-        if (this == o) return true;
-        if (o == null || getClass() != o.getClass()) return false;
+    public String toString() {
+        return String.format("Part{id=%d, name='%s', price=%.2f, inventory=%d, minInventory=%d, maxInventory=%d, partType='%s'}",
+                id, name, price, inventory, minInventory, maxInventory, partType);
+    }
 
-        Part part = (Part) o;
-
-        return id == part.id;
+    @Override
+    public boolean equals(Object obj) {
+        if (this == obj) return true;
+        if (!(obj instanceof Part)) return false;
+        Part part = (Part) obj;
+        return id != null && id.equals(part.id);
     }
 
     @Override
     public int hashCode() {
-        return (int) (id ^ (id >>> 32));
+        return id != null ? id.hashCode() : 0;
     }
 }
