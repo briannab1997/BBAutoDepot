@@ -11,7 +11,7 @@ import java.lang.annotation.Target;
 @Target({ElementType.TYPE})
 @Retention(RetentionPolicy.RUNTIME)
 public @interface EnufParts {
-    String message() default "Invalid parts configuration";
+    String message() default "Invalid parts configuration.";
     Class<?>[] groups() default {};
     Class<? extends Payload>[] payload() default {};
 }

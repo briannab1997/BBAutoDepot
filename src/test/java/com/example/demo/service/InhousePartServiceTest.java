@@ -14,30 +14,30 @@ import static org.mockito.Mockito.when;
 public class InhousePartServiceTest {
 
     @Mock
-    private InhousePartRepository repository;
+    private InhousePartRepository inhousePartRepository;
 
     @InjectMocks
-    private InhousePartServiceImpl service;
+    private InhousePartServiceImpl inhousePartService;
 
     @BeforeEach
-    void setUp() {
+    public void setUp() {
         MockitoAnnotations.openMocks(this);
+        InhousePart part = new InhousePart();
+        part.setId(1L);
+        part.setName("Test Inhouse Part");
+        part.setPrice(0.00);
+        part.setMinInventory(0);
+        part.setMaxInventory(100);
+        part.setInventory(10);
+        part.setManufacturer("Test Manufacturer");
+
+        when(inhousePartRepository.findById(1L)).thenReturn(java.util.Optional.of(part));
     }
 
     @Test
     public void testFindById() {
-        InhousePart part = new InhousePart();
-        part.setId(1L);
-        part.setName("Test Part");
-        part.setPrice(10.0);
-        part.setInventory(100);
-        part.setMinInventory(10);
-        part.setMaxInventory(200);
-
-        when(repository.findById(1L)).thenReturn(java.util.Optional.of(part));
-
-        InhousePart foundPart = service.findById(1L);
+        InhousePart foundPart = inhousePartService.findById(1L);
         assertThat(foundPart).isNotNull();
-        assertThat(foundPart.getName()).isEqualTo("Test Part");
+        assertThat(foundPart.getName()).isEqualTo("Test Inhouse Part");
     }
 }

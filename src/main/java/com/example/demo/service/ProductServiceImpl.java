@@ -6,11 +6,9 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
-import java.util.Optional;
 
 @Service
 public class ProductServiceImpl implements ProductService {
-
     private final ProductRepository productRepository;
 
     @Autowired
@@ -25,13 +23,7 @@ public class ProductServiceImpl implements ProductService {
 
     @Override
     public Product findById(Long id) {
-        Optional<Product> result = productRepository.findById(id);
-
-        if (result.isPresent()) {
-            return result.get();
-        } else {
-            throw new RuntimeException("Did not find product id - " + id);
-        }
+        return productRepository.findById(id).orElse(null);
     }
 
     @Override
@@ -46,9 +38,27 @@ public class ProductServiceImpl implements ProductService {
 
     @Override
     public List<Product> listAll(String keyword) {
-        if (keyword != null) {
-            return productRepository.search(keyword);
+        if (keyword != null && !keyword.isEmpty()) {
+            return productRepository.findByNameContainingIgnoreCase(keyword);
         }
-        return (List<Product>) productRepository.findAll();
+        return findAll();
+    }
+
+    @Override
+    public void decrementInventory(Long productId) {
+        Product product = findById(productId);
+        if (product != null && product.getInventory() > 0) {
+            product.setInventory(product.getInventory() - 1);
+            save(product);
+        }
+    }
+
+    @Override
+    public void incrementInventory(Long productId) {
+        Product product = findById(productId);
+        if (product != null) {
+            product.setInventory(product.getInventory() + 1);
+            save(product);
+        }
     }
 }

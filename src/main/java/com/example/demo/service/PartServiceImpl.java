@@ -11,7 +11,6 @@ import java.util.Optional;
 
 @Service
 public class PartServiceImpl implements PartService {
-
     private final PartRepository partRepository;
 
     @Autowired
@@ -38,5 +37,13 @@ public class PartServiceImpl implements PartService {
     @Override
     public void deleteById(Long id) {
         partRepository.deleteById(id);
+    }
+
+    @Override
+    public List<Part> listAll(String keyword) {
+        if (keyword != null && !keyword.isEmpty()) {
+            return partRepository.findByNameMatches(keyword);
+        }
+        return findAll();
     }
 }

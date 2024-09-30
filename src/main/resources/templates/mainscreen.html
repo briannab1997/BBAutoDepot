@@ -13,7 +13,6 @@
     />
     <link rel="stylesheet" type="text/css" href="/css/demo.css" />
     <style>
-      @import url("https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap");
       .header-image {
         display: block;
         margin: 20px auto;
@@ -26,13 +25,37 @@
   </head>
   <body>
     <div class="container top-padding">
-      <h1>AutoDepot America</h1>
+      <h1>
+        <a
+          th:href="@{/mainscreen}"
+          style="text-decoration: none; color: inherit"
+          >AutoDepot America</a
+        >
+      </h1>
+
       <img
         src="https://hips.hearstapps.com/hmg-prod/images/2024-maserati-grancabrio-folgore-118-667af1e0df952.jpg"
         alt="Maserati Grancabrio"
         class="header-image"
       />
-      <table class="table table-bordered table-striped">
+
+      <h2>Parts</h2>
+      <form th:action="@{/mainscreen}" method="get" class="mb-3">
+        <input
+          type="text"
+          name="partkeyword"
+          class="form-control"
+          placeholder="Search Parts"
+        />
+        <button type="submit" class="btn btn-primary mt-2">Search</button>
+        <a th:href="@{/mainscreen}" class="btn btn-secondary mt-2 ms-2"
+          >Clear</a
+        >
+      </form>
+      <div th:if="${partNotFound}" class="alert alert-warning">
+        Item not listed.
+      </div>
+      <table class="table table-bordered">
         <thead>
           <tr>
             <th>Name</th>
@@ -46,14 +69,15 @@
         <tbody>
           <tr th:each="part : ${parts}">
             <td th:text="${part.name}"></td>
-            <td th:text="${part.price}"></td>
+            <td
+              th:text="'$' + ${#numbers.formatDecimal(part.price, 2, 2)}"
+            ></td>
             <td th:text="${part.inventory}"></td>
             <td th:text="${part.minInventory}"></td>
             <td th:text="${part.maxInventory}"></td>
             <td>
               <form
-                action="#"
-                th:action="@{/buyNow}"
+                th:action="@{/buyNowPart}"
                 method="post"
                 style="display: inline"
               >
@@ -62,14 +86,124 @@
                   Buy Now
                 </button>
               </form>
+              <a
+                th:href="@{/updatePart(id=${part.id})}"
+                class="btn btn-warning btn-sm"
+                >Update</a
+              >
+              <form
+                th:action="@{/deletePart}"
+                method="post"
+                style="display: inline"
+              >
+                <input type="hidden" name="partID" th:value="${part.id}" />
+                <button type="submit" class="btn btn-danger btn-sm">
+                  Delete
+                </button>
+              </form>
             </td>
           </tr>
         </tbody>
       </table>
+
+      <h2>Products</h2>
+      <form th:action="@{/mainscreen}" method="get" class="mb-3">
+        <input
+          type="text"
+          name="productkeyword"
+          class="form-control"
+          placeholder="Search Products"
+        />
+        <button type="submit" class="btn btn-primary mt-2">Search</button>
+        <a th:href="@{/mainscreen}" class="btn btn-secondary mt-2 ms-2"
+          >Clear</a
+        >
+      </form>
+      <div th:if="${productNotFound}" class="alert alert-warning">
+        Item not listed.
+      </div>
+      <table class="table table-bordered">
+        <thead>
+          <tr>
+            <th>Name</th>
+            <th>Price</th>
+            <th>Inventory</th>
+            <th>Min</th>
+            <th>Max</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr th:each="product : ${products}">
+            <td th:text="${product.name}"></td>
+            <td
+              th:text="'$' + ${#numbers.formatDecimal(product.price, 2, 2)}"
+            ></td>
+            <td th:text="${product.inventory}"></td>
+            <td th:text="${product.minInventory}"></td>
+            <td th:text="${product.maxInventory}"></td>
+            <td>
+              <form
+                th:action="@{/buyNowProduct}"
+                method="post"
+                style="display: inline"
+              >
+                <input
+                  type="hidden"
+                  name="productID"
+                  th:value="${product.id}"
+                />
+                <button type="submit" class="btn btn-success btn-sm mb-3">
+                  Buy Now
+                </button>
+              </form>
+              <a
+                th:href="@{/updateProduct(id=${product.id})}"
+                class="btn btn-warning btn-sm"
+                >Update</a
+              >
+              <form
+                th:action="@{/deleteProduct}"
+                method="post"
+                style="display: inline"
+              >
+                <input
+                  type="hidden"
+                  name="productID"
+                  th:value="${product.id}"
+                />
+                <button type="submit" class="btn btn-danger btn-sm">
+                  Delete
+                </button>
+              </form>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+
       <div class="text-center mt-4">
         <a th:href="@{/cart}" class="btn btn-info me-2">Go to Cart</a>
         <a th:href="@{/about}" class="btn btn-info">About Us</a>
       </div>
+      <div class="text-center mt-4">
+        <a th:href="@{/addInhousePart}" class="btn btn-success"
+          >Add Inhouse Part</a
+        >
+        <a th:href="@{/addOutsourcedPart}" class="btn btn-success"
+          >Add Outsourced Part</a
+        >
+        <a th:href="@{/products/add}" class="btn btn-success">Add Product</a>
+      </div>
+
+      <footer style="font-size: 0.7em; text-align: center; margin-top: 20px">
+        Image Source:
+        <a
+          href="https://hips.hearstapps.com/hmg-prod/images/2024-maserati-grancabrio-folgore-118-667af1e0df952.jpg"
+          target="_blank"
+          >Car and Driver</a
+        >
+        <p>&copy; 2024, Brianna Brockington</p>
+      </footer>
     </div>
   </body>
 </html>

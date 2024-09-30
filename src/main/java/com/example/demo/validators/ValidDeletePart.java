@@ -11,7 +11,7 @@ import java.lang.annotation.Target;
 @Target({ElementType.TYPE})
 @Retention(RetentionPolicy.RUNTIME)
 public @interface ValidDeletePart {
-    String message() default "Invalid part deletion";
+    String message() default "Invalid part deletion.";
     Class<?>[] groups() default {};
     Class<? extends Payload>[] payload() default {};
 }

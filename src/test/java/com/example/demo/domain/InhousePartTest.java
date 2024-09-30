@@ -6,7 +6,6 @@ import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
 class InhousePartTest {
-
     private InhousePart part;
 
     @BeforeEach
@@ -18,13 +17,14 @@ class InhousePartTest {
         part.setInventory(0);
         part.setMinInventory(0);
         part.setMaxInventory(0);
-        part.setPartType("InHouse");
         part.setManufacturer("test manufacturer");
+        part.setCompanyName("test company");
     }
 
     @Test
     void testToString() {
-        String expected = "InhousePart{manufacturer='test manufacturer', Part{id=1, name='test inhouse part', price=0.0, inventory=0, minInventory=0, maxInventory=0, partType='InHouse'}}";
+        String expected = "InhousePart{manufacturer='test manufacturer', companyName='test company', " +
+                "Part{id=1, name='test inhouse part', price=0.00, inventory=0, minInventory=0, maxInventory=0, partType='InHouse'}}";
         String actual = part.toString();
         assertEquals(expected, actual);
     }

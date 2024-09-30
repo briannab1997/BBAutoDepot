@@ -9,4 +9,5 @@ public interface PartService {
     Part findById(Long id);
     void save(Part part);
     void deleteById(Long id);
+    List<Part> listAll(String keyword);
 }

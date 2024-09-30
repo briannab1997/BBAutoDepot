@@ -4,36 +4,69 @@ import java.util.HashMap;
 import java.util.Map;
 
 public class Cart {
-    private Map<Part, Integer> items = new HashMap<>();
+    private Map<Part, Integer> partItems = new HashMap<>();
+    private Map<Product, Integer> productItems = new HashMap<>();
 
     public void addPart(Part part) {
-        items.put(part, items.getOrDefault(part, 0) + 1);
+        if (part != null) {
+            partItems.put(part, partItems.getOrDefault(part, 0) + 1);
+        }
+    }
+
+    public void addProduct(Product product) {
+        if (product != null) {
+            productItems.put(product, productItems.getOrDefault(product, 0) + 1);
+        }
     }
 
     public void removePart(Part part) {
-        items.remove(part);
+        if (part != null) {
+            partItems.remove(part);
+        }
+    }
+
+    public void removeProduct(Product product) {
+        if (product != null) {
+            productItems.remove(product);
+        }
     }
 
     public void decrementPartQuantity(Part part) {
-        if (items.containsKey(part)) {
-            int currentQuantity = items.get(part);
+        if (part != null && partItems.containsKey(part)) {
+            int currentQuantity = partItems.get(part);
             if (currentQuantity > 1) {
-                items.put(part, currentQuantity - 1);
+                partItems.put(part, currentQuantity - 1);
             } else {
                 removePart(part);
             }
         }
     }
 
-    public Map<Part, Integer> getItems() {
-        return items;
+    public void decrementProductQuantity(Product product) {
+        if (product != null && productItems.containsKey(product)) {
+            int currentQuantity = productItems.get(product);
+            if (currentQuantity > 1) {
+                productItems.put(product, currentQuantity - 1);
+            } else {
+                removeProduct(product);
+            }
+        }
     }
 
-    public void clear() {
-        items.clear();
+    public Map<Part, Integer> getPartItems() {
+        return partItems;
     }
 
-    public int getTotalQuantity() {
-        return items.values().stream().mapToInt(Integer::intValue).sum();
+    public Map<Product, Integer> getProductItems() {
+        return productItems;
+    }
+
+    public boolean isEmpty() {
+        return partItems.isEmpty() && productItems.isEmpty();
+    }
+
+    public void clearCart() {
+        partItems.clear();
+        productItems.clear();
     }
 }

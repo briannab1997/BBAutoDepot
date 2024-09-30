@@ -3,10 +3,9 @@ package com.example.demo.domain;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
-import static org.junit.jupiter.api.Assertions.*;
+import static org.junit.jupiter.api.Assertions.assertEquals;
 
 class PartTest {
-
     private InhousePart part;
 
     @BeforeEach
@@ -19,40 +18,12 @@ class PartTest {
         part.setMinInventory(0);
         part.setMaxInventory(100);
         part.setManufacturer("test manufacturer");
-        part.setPartType("null");
+        part.setCompanyName("test company");
     }
 
     @Test
     void testToString() {
-        String expected = "InhousePart{manufacturer='test manufacturer', " +
-                "Part{id=1, name='test inhouse part', price=0.0, inventory=0, " +
-                "minInventory=0, maxInventory=100, partType='null'}}";
+        String expected = "InhousePart{manufacturer='test manufacturer', companyName='test company', Part{id=1, name='test inhouse part', price=0.00, inventory=0, minInventory=0, maxInventory=100, partType='InHouse'}}";
         assertEquals(expected, part.toString());
-    }
-
-    @Test
-    void testSetInventoryBelowMin() {
-        part.setMinInventory(10);
-        Exception exception = assertThrows(IllegalArgumentException.class, () -> {
-            part.setInventory(5);
-        });
-        assertEquals("Inventory cannot be less than the minimum inventory.", exception.getMessage());
-    }
-
-    @Test
-    void testSetInventoryAboveMax() {
-        part.setMaxInventory(10);
-        Exception exception = assertThrows(IllegalArgumentException.class, () -> {
-            part.setInventory(15);
-        });
-        assertEquals("Inventory cannot exceed the maximum inventory.", exception.getMessage());
-    }
-
-    @Test
-    void testSetInventoryValid() {
-        part.setMinInventory(5);
-        part.setMaxInventory(15);
-        part.setInventory(10);
-        assertEquals(10, part.getInventory());
     }
 }

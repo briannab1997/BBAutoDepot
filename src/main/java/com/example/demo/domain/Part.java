@@ -1,39 +1,23 @@
 package com.example.demo.domain;
 
-import jakarta.persistence.Column;
-import jakarta.persistence.DiscriminatorColumn;
-import jakarta.persistence.Entity;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.GenerationType;
-import jakarta.persistence.Id;
-import jakarta.persistence.Inheritance;
-import jakarta.persistence.InheritanceType;
+import jakarta.persistence.*;
+import java.text.DecimalFormat;
 
 @Entity
 @Inheritance(strategy = InheritanceType.SINGLE_TABLE)
-@DiscriminatorColumn(name = "dtype")
+@DiscriminatorColumn(name = "part_type")
 public abstract class Part {
-
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    @Column(nullable = false)
     private String name;
-
-    @Column(nullable = false)
     private double price;
+    private int inventory;
+    private int minInventory;
+    private int maxInventory;
 
-    @Column(nullable = true)
-    private Integer inventory;
-
-    @Column(nullable = true)
-    private Integer minInventory;
-
-    @Column(nullable = true)
-    private Integer maxInventory;
-
-    @Column(name = "part_type", nullable = false)
+    @Column(name = "part_type", insertable = false, updatable = false)
     private String partType;
 
     public Long getId() {
@@ -60,33 +44,33 @@ public abstract class Part {
         this.price = price;
     }
 
-    public Integer getInventory() {
+    public int getInventory() {
         return inventory;
     }
 
-    public void setInventory(Integer inventory) {
-        if (minInventory != null && inventory < minInventory) {
+    public void setInventory(int inventory) {
+        if (minInventory > 0 && inventory < minInventory) {
             throw new IllegalArgumentException("Inventory cannot be less than the minimum inventory.");
         }
-        if (maxInventory != null && inventory > maxInventory) {
+        if (maxInventory > 0 && inventory > maxInventory) {
             throw new IllegalArgumentException("Inventory cannot exceed the maximum inventory.");
         }
         this.inventory = inventory;
     }
 
-    public Integer getMinInventory() {
+    public int getMinInventory() {
         return minInventory;
     }
 
-    public void setMinInventory(Integer minInventory) {
+    public void setMinInventory(int minInventory) {
         this.minInventory = minInventory;
     }
 
-    public Integer getMaxInventory() {
+    public int getMaxInventory() {
         return maxInventory;
     }
 
-    public void setMaxInventory(Integer maxInventory) {
+    public void setMaxInventory(int maxInventory) {
         this.maxInventory = maxInventory;
     }
 
@@ -99,21 +83,29 @@ public abstract class Part {
     }
 
     @Override
-    public String toString() {
-        return String.format("Part{id=%d, name='%s', price=%.2f, inventory=%d, minInventory=%d, maxInventory=%d, partType='%s'}",
-                id, name, price, inventory, minInventory, maxInventory, partType);
-    }
-
-    @Override
-    public boolean equals(Object obj) {
-        if (this == obj) return true;
-        if (!(obj instanceof Part)) return false;
-        Part part = (Part) obj;
+    public boolean equals(Object o) {
+        if (this == o) return true;
+        if (o == null || getClass() != o.getClass()) return false;
+        Part part = (Part) o;
         return id != null && id.equals(part.id);
     }
 
     @Override
     public int hashCode() {
         return id != null ? id.hashCode() : 0;
+    }
+
+    @Override
+    public String toString() {
+        DecimalFormat df = new DecimalFormat("0.00");
+        return "Part{" +
+                "id=" + id +
+                ", name='" + name + '\'' +
+                ", price=" + df.format(price) +
+                ", inventory=" + inventory +
+                ", minInventory=" + minInventory +
+                ", maxInventory=" + maxInventory +
+                ", partType='" + partType + '\'' +
+                '}';
     }
 }

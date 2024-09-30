@@ -6,11 +6,12 @@ import jakarta.persistence.Entity;
 @Entity
 @DiscriminatorValue("InHouse")
 public class InhousePart extends Part {
-
     private String manufacturer;
+    private String companyName;
 
     public InhousePart() {
-        setPartType("InHouse");
+        super();
+        this.setPartType("InHouse");
     }
 
     public String getManufacturer() {
@@ -21,8 +22,20 @@ public class InhousePart extends Part {
         this.manufacturer = manufacturer;
     }
 
+    public String getCompanyName() {
+        return companyName;
+    }
+
+    public void setCompanyName(String companyName) {
+        this.companyName = companyName;
+    }
+
     @Override
     public String toString() {
-        return String.format("InhousePart{manufacturer='%s', %s}", manufacturer, super.toString());
+        return "InhousePart{" +
+                "manufacturer='" + manufacturer + '\'' +
+                ", companyName='" + companyName + '\'' +
+                ", " + super.toString() +
+                '}';
     }
 }

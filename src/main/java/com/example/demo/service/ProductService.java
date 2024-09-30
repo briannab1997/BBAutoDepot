@@ -10,4 +10,6 @@ public interface ProductService {
     void save(Product product);
     void deleteById(Long id);
     List<Product> listAll(String keyword);
+    void decrementInventory(Long id);
+    void incrementInventory(Long id);
 }

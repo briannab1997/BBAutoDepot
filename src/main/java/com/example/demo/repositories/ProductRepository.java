@@ -7,7 +7,8 @@ import org.springframework.data.repository.CrudRepository;
 import java.util.List;
 
 public interface ProductRepository extends CrudRepository<Product, Long> {
+    List<Product> findByNameContainingIgnoreCase(String name);
 
-    @Query("SELECT p FROM Product p WHERE p.name LIKE %?1%")
-    List<Product> search(String keyword);
+    @Query(value = "SELECT * FROM product WHERE MATCH(name) AGAINST(?1 IN NATURAL LANGUAGE MODE)", nativeQuery = true)
+    List<Product> findByNameMatches(String name);
 }

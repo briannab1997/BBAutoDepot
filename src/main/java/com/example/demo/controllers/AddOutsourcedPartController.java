@@ -2,6 +2,9 @@ package com.example.demo.controllers;
 
 import com.example.demo.domain.OutsourcedPart;
 import com.example.demo.service.OutsourcedPartService;
+import com.example.demo.service.PartService;
+import jakarta.validation.Valid;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.validation.BindingResult;
@@ -9,40 +12,39 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.PostMapping;
 
-import jakarta.validation.Valid;
-
 @Controller
 public class AddOutsourcedPartController {
 
     private final OutsourcedPartService outsourcedPartService;
+    private final PartService partService;
 
-    public AddOutsourcedPartController(OutsourcedPartService outsourcedPartService) {
+    @Autowired
+    public AddOutsourcedPartController(OutsourcedPartService outsourcedPartService, PartService partService) {
         this.outsourcedPartService = outsourcedPartService;
+        this.partService = partService;
     }
 
-    @GetMapping("/showFormAddOutPart")
-    public String showFormAddOutsourcedPart(Model model) {
-        OutsourcedPart outsourcedPart = new OutsourcedPart();
-        model.addAttribute("outsourcedpart", outsourcedPart);
+    @GetMapping("/addOutsourcedPart")
+    public String showForm(Model model) {
+        model.addAttribute("outsourcedpart", new OutsourcedPart());
         return "OutsourcedPartForm";
     }
 
-    @PostMapping("/saveOutsourcedPart")
-    public String submitForm(@Valid @ModelAttribute("outsourcedpart") OutsourcedPart part, BindingResult bindingResult) {
-        if (bindingResult.hasErrors()) {
+    @PostMapping("/addOutsourcedPart")
+    public String addOutsourcedPart(@Valid @ModelAttribute("outsourcedpart") OutsourcedPart outsourcedPart, BindingResult result) {
+        if (outsourcedPart.getInventory() < outsourcedPart.getMinInventory()) {
+            result.rejectValue("inventory", "error.inventory", "Inventory cannot be less than minimum inventory.");
+        }
+
+        if (outsourcedPart.getMinInventory() < 0) {
+            result.rejectValue("minInventory", "error.minInventory", "Minimum inventory cannot be negative.");
+        }
+
+        if (result.hasErrors()) {
             return "OutsourcedPartForm";
         }
 
-        OutsourcedPart existingPart = outsourcedPartService.findById(part.getId());
-        if (existingPart != null) {
-            existingPart.setName(part.getName());
-            existingPart.setCompanyName(part.getCompanyName());
-            existingPart.setPrice(part.getPrice());
-            outsourcedPartService.save(existingPart);
-            return "confirmationaddpart";
-        }
-
-        outsourcedPartService.save(part);
-        return "confirmationaddpart";
+        outsourcedPartService.save(outsourcedPart);
+        return "redirect:/mainscreen";
     }
 }

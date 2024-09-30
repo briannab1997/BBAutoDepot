@@ -30,32 +30,53 @@ public class BootStrapData implements CommandLineRunner {
     }
 
     private void initialize() {
-        for (int i = 1; i <= 5; i++) {
-            InhousePart inhousePart = new InhousePart();
-            inhousePart.setName("Inhouse Part " + i);
-            inhousePart.setPrice(50.0 + (i * 10));
-            inhousePart.setInventory(100);
-            inhousePart.setMinInventory(10);
-            inhousePart.setMaxInventory(200);
-            inhousePart.setManufacturer("Manufacturer " + i);
-            inhousePartRepository.save(inhousePart);
-        }
+        inhousePartRepository.deleteAll();
+        outsourcedPartRepository.deleteAll();
+        productRepository.deleteAll();
 
-        for (int i = 1; i <= 5; i++) {
-            OutsourcedPart outsourcedPart = new OutsourcedPart();
-            outsourcedPart.setName("Outsourced Part " + i);
-            outsourcedPart.setCompanyName("Outsource Co. " + i);
-            outsourcedPart.setPrice(75.0 + (i * 5));
-            outsourcedPart.setInventory(100);
-            outsourcedPart.setMinInventory(10);
-            outsourcedPart.setMaxInventory(200);
-            outsourcedPartRepository.save(outsourcedPart);
-        }
+        InhousePart oilFilter = new InhousePart();
+        oilFilter.setName("Oil Filter");
+        oilFilter.setPrice(10.00);
+        oilFilter.setMinInventory(10);
+        oilFilter.setMaxInventory(200);
+        oilFilter.setInventory(150);
+        oilFilter.setManufacturer("Mobil");
+        inhousePartRepository.save(oilFilter);
 
-        Product product = new Product();
-        product.setName("Product Name");
-        product.setPrice(100.0);
-        product.setParts(new HashSet<>());
-        productRepository.save(product);
+        InhousePart tires = new InhousePart();
+        tires.setName("Tires");
+        tires.setPrice(100.00);
+        tires.setMinInventory(10);
+        tires.setMaxInventory(200);
+        tires.setInventory(120);
+        tires.setManufacturer("Goodyear");
+        inhousePartRepository.save(tires);
+
+        OutsourcedPart headlights = new OutsourcedPart();
+        headlights.setName("Headlights");
+        headlights.setPrice(75.00);
+        headlights.setMinInventory(5);
+        headlights.setMaxInventory(150);
+        headlights.setInventory(80);
+        headlights.setCompanyName("Hella");
+        outsourcedPartRepository.save(headlights);
+
+        OutsourcedPart brakeRotor = new OutsourcedPart();
+        brakeRotor.setName("Brake Rotor");
+        brakeRotor.setPrice(50.00);
+        brakeRotor.setMinInventory(10);
+        brakeRotor.setMaxInventory(200);
+        brakeRotor.setInventory(90);
+        brakeRotor.setCompanyName("Bosch");
+        outsourcedPartRepository.save(brakeRotor);
+
+        Product coolant = new Product();
+        coolant.setName("Antifreeze Coolant");
+        coolant.setPrice(15.00);
+        coolant.setMinInventory(5);
+        coolant.setMaxInventory(150);
+        coolant.setInventory(100);
+        coolant.setParts(new HashSet<>());
+        productRepository.save(coolant);
     }
 }

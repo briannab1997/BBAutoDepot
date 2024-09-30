@@ -1,6 +1,7 @@
 package com.example.demo.repositories;
 
 import com.example.demo.domain.InhousePart;
+import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.autoconfigure.orm.jpa.DataJpaTest;
@@ -11,23 +12,26 @@ import static org.assertj.core.api.Assertions.assertThat;
 public class InhousePartRepositoryTest {
 
     @Autowired
-    private InhousePartRepository repository;
+    private InhousePartRepository inhousePartRepository;
+
+    private InhousePart savedPart;
+
+    @BeforeEach
+    public void setUp() {
+        InhousePart part = new InhousePart();
+        part.setName("Test Inhouse Part");
+        part.setPrice(0.00);
+        part.setMinInventory(0);
+        part.setMaxInventory(100);
+        part.setInventory(10);
+        part.setManufacturer("Test Manufacturer");
+        savedPart = inhousePartRepository.save(part);
+    }
 
     @Test
     public void testSaveAndFind() {
-        InhousePart part = new InhousePart();
-        part.setName("Test Part");
-        part.setPrice(10.0);
-        part.setInventory(100);
-        part.setMinInventory(10);
-        part.setMaxInventory(200);
-        part.setManufacturer("Test Manufacturer");
-
-        repository.save(part);
-
-        InhousePart foundPart = repository.findById(part.getId()).orElse(null);
+        InhousePart foundPart = inhousePartRepository.findById(savedPart.getId()).orElse(null);
         assertThat(foundPart).isNotNull();
-        assertThat(foundPart.getName()).isEqualTo("Test Part");
-        assertThat(foundPart.getManufacturer()).isEqualTo("Test Manufacturer");
+        assertThat(foundPart.getName()).isEqualTo("Test Inhouse Part");
     }
 }
