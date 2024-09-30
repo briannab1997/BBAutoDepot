@@ -70,6 +70,15 @@ public class BootStrapData implements CommandLineRunner {
         brakeRotor.setCompanyName("Bosch");
         outsourcedPartRepository.save(brakeRotor);
 
+        OutsourcedPart battery = new OutsourcedPart();
+        battery.setName("Car Battery");
+        battery.setPrice(120.00);
+        battery.setMinInventory(5);
+        battery.setMaxInventory(100);
+        battery.setInventory(50);
+        battery.setCompanyName("Exide");
+        outsourcedPartRepository.save(battery);
+
         Product coolant = new Product();
         coolant.setName("Antifreeze Coolant");
         coolant.setPrice(15.00);
@@ -78,5 +87,41 @@ public class BootStrapData implements CommandLineRunner {
         coolant.setInventory(100);
         coolant.setParts(new HashSet<>());
         productRepository.save(coolant);
+
+        Product oil = new Product();
+        oil.setName("Engine Oil");
+        oil.setPrice(25.00);
+        oil.setMinInventory(10);
+        oil.setMaxInventory(200);
+        oil.setInventory(150);
+        oil.setParts(new HashSet<>());
+        productRepository.save(oil);
+
+        Product tireCleaner = new Product();
+        tireCleaner.setName("Tire Cleaner");
+        tireCleaner.setPrice(10.00);
+        tireCleaner.setMinInventory(5);
+        tireCleaner.setMaxInventory(100);
+        tireCleaner.setInventory(70);
+        tireCleaner.setParts(new HashSet<>());
+        productRepository.save(tireCleaner);
+
+        Product carWashKit = new Product();
+        carWashKit.setName("Car Wash Kit");
+        carWashKit.setPrice(30.00);
+        carWashKit.setMinInventory(5);
+        carWashKit.setMaxInventory(100);
+        carWashKit.setInventory(40);
+        carWashKit.setParts(new HashSet<>());
+        productRepository.save(carWashKit);
+
+        Product wax = new Product();
+        wax.setName("Car Wax");
+        wax.setPrice(20.00);
+        wax.setMinInventory(5);
+        wax.setMaxInventory(100);
+        wax.setInventory(60);
+        wax.setParts(new HashSet<>());
+        productRepository.save(wax);
     }
 }
