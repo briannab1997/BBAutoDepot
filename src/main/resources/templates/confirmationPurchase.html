@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta http-equiv="refresh" content="2;URL='/cart'" />
+    <title>Checkout Confirmation</title>
+    <style>
+      body {
+        background: radial-gradient(
+          circle at 18.7% 37.8%,
+          rgb(250, 250, 250) 0%,
+          rgb(225, 234, 238) 90%
+        );
+        margin: 0;
+        padding: 0;
+        font-family: "Giarek", sans-serif;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+        text-align: center;
+        flex-direction: column;
+      }
+      .btn {
+        margin: 5px;
+        transition:
+          background-color 0.3s ease-in-out,
+          color 0.3s ease-in-out;
+        text-decoration: none;
+        padding: 10px 20px;
+        border-radius: 5px;
+        color: white;
+      }
+      .btn-success {
+        background-color: #28a745;
+      }
+      .btn-success:hover {
+        background-color: #218838;
+      }
+      .btn-primary {
+        background-color: #007bff;
+      }
+      .btn-primary:hover {
+        background-color: #0056b3;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Thank you for your purchase!</h1>
+    <p>Your order has been successfully processed.</p>
+    <a href="/cart" class="btn btn-success">Go to Cart</a>
+    <a href="/mainscreen" class="btn btn-primary">Back to Main</a>
+  </body>
+</html>

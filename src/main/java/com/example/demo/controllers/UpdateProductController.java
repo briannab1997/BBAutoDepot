@@ -41,6 +41,6 @@ public class UpdateProductController {
         }
 
         productService.save(product);
-        return "redirect:/mainscreen";
+        return "redirect:/confirmationUpdateProduct";
     }
 }

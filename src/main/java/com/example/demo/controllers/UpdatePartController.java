@@ -1,11 +1,9 @@
 package com.example.demo.controllers;
 
 import com.example.demo.domain.Part;
-import com.example.demo.domain.Cart;
 import com.example.demo.domain.InhousePart;
 import com.example.demo.domain.OutsourcedPart;
 import com.example.demo.service.PartService;
-import jakarta.servlet.http.HttpSession;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -46,19 +44,24 @@ public class UpdatePartController {
                              @RequestParam(value = "companyName", required = false) String companyName,
                              Model model) {
 
+        Part part = partService.findById(id);
+        if (part == null) {
+            model.addAttribute("errorMessage", "Part not found - ID: " + id);
+            return "updatePart";
+        }
+
         if (inventory < minInventory) {
             model.addAttribute("errorMessage", "Inventory cannot be less than the minimum inventory.");
-            model.addAttribute("part", partService.findById(id));
+            model.addAttribute("part", part);
             return "updatePart";
         }
 
         if (inventory > maxInventory) {
             model.addAttribute("errorMessage", "Inventory cannot exceed the maximum inventory.");
-            model.addAttribute("part", partService.findById(id));
+            model.addAttribute("part", part);
             return "updatePart";
         }
 
-        Part part = partService.findById(id);
         part.setName(name);
         part.setPrice(price);
         part.setInventory(inventory);
@@ -76,6 +79,6 @@ public class UpdatePartController {
         }
 
         partService.save(part);
-        return "redirect:/mainscreen";
+        return "redirect:/confirmationUpdatePart";
     }
 }

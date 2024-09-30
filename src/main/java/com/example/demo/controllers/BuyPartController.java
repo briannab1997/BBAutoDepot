@@ -1,7 +1,7 @@
 package com.example.demo.controllers;
 
-import com.example.demo.domain.Part;
 import com.example.demo.domain.Cart;
+import com.example.demo.domain.Part;
 import com.example.demo.service.PartService;
 import jakarta.servlet.http.HttpSession;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -19,38 +19,29 @@ public class BuyPartController {
     }
 
     @PostMapping("/buyNowPart")
-    public String buyNowPart(@RequestParam("partID") Long partId, HttpSession session) {
-        Part part = partService.findById(partId);
-        if (part != null && part.getInventory() > 0) {
+    public String buyNowPart(@RequestParam("partID") Long partID, HttpSession session) {
+        Cart cart = (Cart) session.getAttribute("cart");
+        if (cart == null) {
+            cart = new Cart();
+            session.setAttribute("cart", cart);
+        }
+
+        Part part = partService.findById(partID);
+        if (part != null) {
+            cart.addPart(part);
             part.setInventory(part.getInventory() - 1);
             partService.save(part);
-            Cart cart = (Cart) session.getAttribute("cart");
-            if (cart == null) {
-                cart = new Cart();
-                session.setAttribute("cart", cart);
-            }
-            cart.addPart(part);
         }
-        return "redirect:/cart";
+
+        return "redirect:/confirmationaddpart";
     }
 
-    @PostMapping("/removePartFromCart")
-    public String removeFromCart(@RequestParam("partID") Long partId, HttpSession session) {
+    @PostMapping("/checkout")
+    public String checkout(HttpSession session) {
         Cart cart = (Cart) session.getAttribute("cart");
         if (cart != null) {
-            Part part = partService.findById(partId);
-            if (part != null) {
-                Integer quantityInCart = cart.getPartItems().get(part);
-                if (quantityInCart != null && quantityInCart > 0) {
-                    cart.decrementPartQuantity(part);
-                    part.setInventory(part.getInventory() + 1);
-                    partService.save(part);
-                    if (!cart.getPartItems().containsKey(part) || cart.getPartItems().get(part) == 0) {
-                        cart.removePart(part);
-                    }
-                }
-            }
+            cart.clearCart();
         }
-        return "redirect:/cart";
+        return "redirect:/confirmationPurchase";
     }
 }

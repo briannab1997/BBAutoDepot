@@ -31,7 +31,7 @@ public class BuyProductController {
             }
             cart.addProduct(product);
         }
-        return "redirect:/cart";
+        return "redirect:/confirmationaddproduct";
     }
 
     @PostMapping("/removeProductFromCart")

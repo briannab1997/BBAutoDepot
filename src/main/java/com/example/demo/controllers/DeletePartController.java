@@ -37,6 +37,6 @@ public class DeletePartController {
             }
         }
         partService.deleteById(id);
-        return "redirect:/mainscreen";
+        return "redirect:/confirmationdeletepart";
     }
 }

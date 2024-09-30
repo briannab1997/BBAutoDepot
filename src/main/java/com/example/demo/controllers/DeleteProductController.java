@@ -19,6 +19,6 @@ public class DeleteProductController {
     @PostMapping("/deleteProduct")
     public String deleteProduct(@RequestParam("productID") Long id) {
         productService.deleteById(id);
-        return "redirect:/mainscreen";
+        return "redirect:/confirmationdeleteproduct";
     }
 }
