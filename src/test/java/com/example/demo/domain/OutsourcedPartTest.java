@@ -23,9 +23,7 @@ class OutsourcedPartTest {
 
     @Test
     void testToString() {
-        String expected = "OutsourcedPart{companyName='test company', manufacturer='test manufacturer', " +
-                "Part{id=1, name='test outsourced part', price=0.00, inventory=0, minInventory=0, maxInventory=0, partType='Outsourced'}}";
-        String actual = part.toString();
-        assertEquals(expected, actual);
+        String expected = "OutsourcedPart{companyName='test company', manufacturer='test manufacturer', id=1, name='test outsourced part', price=0.00, inventory=0, minInventory=0, maxInventory=0, partType='Outsourced'}";
+        assertEquals(expected, part.toString());
     }
 }

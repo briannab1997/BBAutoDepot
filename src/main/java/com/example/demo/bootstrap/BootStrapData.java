@@ -40,7 +40,8 @@ public class BootStrapData implements CommandLineRunner {
         oilFilter.setMinInventory(10);
         oilFilter.setMaxInventory(200);
         oilFilter.setInventory(150);
-        oilFilter.setManufacturer("Mobil");
+        oilFilter.setManufacturer("Mobil 1");
+        oilFilter.setCompanyName("Mobil");
         inhousePartRepository.save(oilFilter);
 
         InhousePart tires = new InhousePart();
@@ -49,7 +50,8 @@ public class BootStrapData implements CommandLineRunner {
         tires.setMinInventory(10);
         tires.setMaxInventory(200);
         tires.setInventory(120);
-        tires.setManufacturer("Goodyear");
+        tires.setManufacturer("Kumho");
+        tires.setCompanyName("Kumho Tires");
         inhousePartRepository.save(tires);
 
         OutsourcedPart headlights = new OutsourcedPart();
@@ -58,6 +60,7 @@ public class BootStrapData implements CommandLineRunner {
         headlights.setMinInventory(5);
         headlights.setMaxInventory(150);
         headlights.setInventory(80);
+        headlights.setManufacturer("Hella");
         headlights.setCompanyName("Hella");
         outsourcedPartRepository.save(headlights);
 
@@ -67,6 +70,7 @@ public class BootStrapData implements CommandLineRunner {
         brakeRotor.setMinInventory(10);
         brakeRotor.setMaxInventory(200);
         brakeRotor.setInventory(90);
+        brakeRotor.setManufacturer("Bosch");
         brakeRotor.setCompanyName("Bosch");
         outsourcedPartRepository.save(brakeRotor);
 
@@ -76,6 +80,7 @@ public class BootStrapData implements CommandLineRunner {
         battery.setMinInventory(5);
         battery.setMaxInventory(100);
         battery.setInventory(50);
+        battery.setManufacturer("Exide");
         battery.setCompanyName("Exide");
         outsourcedPartRepository.save(battery);
 
@@ -85,6 +90,8 @@ public class BootStrapData implements CommandLineRunner {
         coolant.setMinInventory(5);
         coolant.setMaxInventory(150);
         coolant.setInventory(100);
+        coolant.setManufacturer("Prestone");
+        coolant.setCompanyName("Prestone");
         coolant.setParts(new HashSet<>());
         productRepository.save(coolant);
 
@@ -94,6 +101,8 @@ public class BootStrapData implements CommandLineRunner {
         oil.setMinInventory(10);
         oil.setMaxInventory(200);
         oil.setInventory(150);
+        oil.setManufacturer("Castrol");
+        oil.setCompanyName("Castrol");
         oil.setParts(new HashSet<>());
         productRepository.save(oil);
 
@@ -103,6 +112,8 @@ public class BootStrapData implements CommandLineRunner {
         tireCleaner.setMinInventory(5);
         tireCleaner.setMaxInventory(100);
         tireCleaner.setInventory(70);
+        tireCleaner.setManufacturer("Brand");
+        tireCleaner.setCompanyName("Brand");
         tireCleaner.setParts(new HashSet<>());
         productRepository.save(tireCleaner);
 
@@ -112,6 +123,8 @@ public class BootStrapData implements CommandLineRunner {
         carWashKit.setMinInventory(5);
         carWashKit.setMaxInventory(100);
         carWashKit.setInventory(40);
+        carWashKit.setManufacturer("Brand");
+        carWashKit.setCompanyName("Brand");
         carWashKit.setParts(new HashSet<>());
         productRepository.save(carWashKit);
 
@@ -121,6 +134,8 @@ public class BootStrapData implements CommandLineRunner {
         wax.setMinInventory(5);
         wax.setMaxInventory(100);
         wax.setInventory(60);
+        wax.setManufacturer("Brand");
+        wax.setCompanyName("Brand");
         wax.setParts(new HashSet<>());
         productRepository.save(wax);
     }

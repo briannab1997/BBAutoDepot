@@ -23,7 +23,7 @@ class PartTest {
 
     @Test
     void testToString() {
-        String expected = "InhousePart{manufacturer='test manufacturer', companyName='test company', Part{id=1, name='test inhouse part', price=0.00, inventory=0, minInventory=0, maxInventory=100, partType='InHouse'}}";
+        String expected = "InhousePart{manufacturer='test manufacturer', companyName='test company', id=1, name='test inhouse part', price=0.00, inventory=0, minInventory=0, maxInventory=100, partType='InHouse'}";
         assertEquals(expected, part.toString());
     }
 }

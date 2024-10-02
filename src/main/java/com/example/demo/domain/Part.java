@@ -17,6 +17,9 @@ public abstract class Part {
     private int minInventory;
     private int maxInventory;
 
+    private String manufacturer;
+    private String companyName;
+
     @Column(name = "part_type", insertable = false, updatable = false)
     private String partType;
 
@@ -49,12 +52,6 @@ public abstract class Part {
     }
 
     public void setInventory(int inventory) {
-        if (minInventory > 0 && inventory < minInventory) {
-            throw new IllegalArgumentException("Inventory cannot be less than the minimum inventory.");
-        }
-        if (maxInventory > 0 && inventory > maxInventory) {
-            throw new IllegalArgumentException("Inventory cannot exceed the maximum inventory.");
-        }
         this.inventory = inventory;
     }
 
@@ -72,6 +69,22 @@ public abstract class Part {
 
     public void setMaxInventory(int maxInventory) {
         this.maxInventory = maxInventory;
+    }
+
+    public String getManufacturer() {
+        return manufacturer;
+    }
+
+    public void setManufacturer(String manufacturer) {
+        this.manufacturer = manufacturer;
+    }
+
+    public String getCompanyName() {
+        return companyName;
+    }
+
+    public void setCompanyName(String companyName) {
+        this.companyName = companyName;
     }
 
     public String getPartType() {
@@ -105,6 +118,8 @@ public abstract class Part {
                 ", inventory=" + inventory +
                 ", minInventory=" + minInventory +
                 ", maxInventory=" + maxInventory +
+                ", manufacturer='" + manufacturer + '\'' +
+                ", companyName='" + companyName + '\'' +
                 ", partType='" + partType + '\'' +
                 '}';
     }

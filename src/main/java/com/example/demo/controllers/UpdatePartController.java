@@ -20,10 +20,6 @@ public class UpdatePartController {
 
     @GetMapping("/updatePart")
     public String showUpdateForm(@RequestParam("id") Long partID, Model model) {
-        if (partID == null) {
-            throw new IllegalArgumentException("Part ID should not be null");
-        }
-
         Part part = partService.findById(partID);
         if (part == null) {
             throw new RuntimeException("Part not found - ID: " + partID);

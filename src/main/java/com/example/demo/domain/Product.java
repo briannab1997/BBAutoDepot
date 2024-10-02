@@ -20,8 +20,8 @@ public class Product {
     private Integer minInventory;
     private Integer maxInventory;
 
-    private String companyName; // Add this field
-    private String manufacturer; // Add this field
+    private String companyName;
+    private String manufacturer;
 
     @ManyToMany
     private Set<Part> parts;
