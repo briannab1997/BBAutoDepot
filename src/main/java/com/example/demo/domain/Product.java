@@ -101,22 +101,14 @@ public class Product {
     @Override
     public boolean equals(Object o) {
         if (this == o) return true;
-        if (o == null || getClass() != o.getClass()) return false;
+        if (!(o instanceof Product)) return false;
         Product product = (Product) o;
-        return Double.compare(product.price, price) == 0 &&
-                Objects.equals(id, product.id) &&
-                Objects.equals(name, product.name) &&
-                Objects.equals(inventory, product.inventory) &&
-                Objects.equals(minInventory, product.minInventory) &&
-                Objects.equals(maxInventory, product.maxInventory) &&
-                Objects.equals(companyName, product.companyName) &&
-                Objects.equals(manufacturer, product.manufacturer) &&
-                Objects.equals(parts, product.parts);
+        return Objects.equals(id, product.id);
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(id, name, price, inventory, minInventory, maxInventory, companyName, manufacturer, parts);
+        return Objects.hash(id);
     }
 
     @Override

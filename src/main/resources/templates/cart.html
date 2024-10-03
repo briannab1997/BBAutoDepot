@@ -6,6 +6,37 @@
     <link rel="stylesheet" type="text/css" href="/css/demo.css" />
     <style>
       @import url("https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap");
+
+      .btn {
+        margin: 5px;
+        padding: 10px 20px;
+        transition:
+          background-color 0.3s ease-in-out,
+          color 0.3s ease-in-out;
+        border-radius: 25px;
+        border: none;
+      }
+
+      .btn-info {
+        background-color: #17a2b8;
+        color: white;
+      }
+
+      .btn-success,
+      .btn-primary {
+        background-color: #007bff;
+        color: white;
+      }
+
+      .btn:hover {
+        background-color: #0056b3;
+        color: white;
+      }
+
+      .btn:focus {
+        outline: none;
+        box-shadow: none;
+      }
     </style>
     <script>
       function confirmRemove(event) {
@@ -70,8 +101,8 @@
         </tbody>
       </table>
       <a href="/mainscreen" class="btn btn-primary">Continue Shopping</a>
-      <form action="/checkout" method="get" style="display: inline">
-        <button type="submit" class="btn btn-success">
+      <form action="/processCheckout" method="post" style="display: inline">
+        <button type="submit" class="btn btn-primary">
           Proceed to Checkout
         </button>
       </form>

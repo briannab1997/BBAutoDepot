@@ -111,6 +111,20 @@
             th:errors="*{companyName}"
           ></div>
         </div>
+        <div class="mb-3">
+          <label>Manufacturer</label>
+          <input
+            type="text"
+            th:field="*{manufacturer}"
+            required
+            class="form-control"
+          />
+          <div
+            class="text-danger"
+            th:if="${#fields.hasErrors('manufacturer')}"
+            th:errors="*{manufacturer}"
+          ></div>
+        </div>
         <button type="submit" class="btn btn-primary">Submit</button>
         <a th:href="@{/mainscreen}" class="btn btn-secondary">Back</a>
       </form>

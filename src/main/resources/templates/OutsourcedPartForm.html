@@ -102,6 +102,21 @@
           ></div>
         </div>
         <div class="mb-3">
+          <label>Company Name</label>
+          <input
+            type="text"
+            th:field="*{companyName}"
+            class="form-control"
+            placeholder="Company Name"
+            required
+          />
+          <div
+            class="text-danger"
+            th:if="${#fields.hasErrors('companyName')}"
+            th:errors="*{companyName}"
+          ></div>
+        </div>
+        <div class="mb-3">
           <label>Manufacturer</label>
           <input
             type="text"

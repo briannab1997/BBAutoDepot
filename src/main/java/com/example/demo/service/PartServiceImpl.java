@@ -31,6 +31,13 @@ public class PartServiceImpl implements PartService {
 
     @Override
     public void save(Part part) {
+        if (part.getInventory() < part.getMinInventory()) {
+            throw new IllegalArgumentException("Inventory cannot be less than the minimum inventory.");
+        }
+        if (part.getInventory() > part.getMaxInventory()) {
+            throw new IllegalArgumentException("Inventory cannot exceed the maximum inventory.");
+        }
+
         partRepository.save(part);
     }
 
@@ -42,7 +49,7 @@ public class PartServiceImpl implements PartService {
     @Override
     public List<Part> listAll(String keyword) {
         if (keyword != null && !keyword.isEmpty()) {
-            return partRepository.findByNameMatches(keyword);
+            return partRepository.findByNameContainingIgnoreCase(keyword);
         }
         return findAll();
     }

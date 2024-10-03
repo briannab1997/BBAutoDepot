@@ -2,6 +2,7 @@ package com.example.demo.controllers;
 
 import com.example.demo.domain.Cart;
 import com.example.demo.domain.Part;
+import com.example.demo.domain.Product;
 import com.example.demo.service.PartService;
 import com.example.demo.service.ProductService;
 import jakarta.servlet.http.HttpSession;
@@ -48,12 +49,36 @@ public class CartController {
         return "redirect:/cart";
     }
 
+    @PostMapping("/addPartToCart")
+    public String addPartToCart(@RequestParam Long partID, HttpSession session) {
+        Cart cart = (Cart) session.getAttribute("cart");
+        if (cart == null) {
+            cart = new Cart();
+            session.setAttribute("cart", cart);
+        }
+        Part part = partService.findById(partID);
+        if (part != null) {
+            cart.addPart(part);
+        }
+        return "redirect:/cart";
+    }
+
+    @PostMapping("/addProductToCart")
+    public String addProductToCart(@RequestParam Long productID, HttpSession session) {
+        Cart cart = (Cart) session.getAttribute("cart");
+        if (cart == null) {
+            cart = new Cart();
+            session.setAttribute("cart", cart);
+        }
+        Product product = productService.findById(productID);
+        if (product != null) {
+            cart.addProduct(product);
+        }
+        return "redirect:/cart";
+    }
+
     @PostMapping("/checkoutCart")
     public String checkout(HttpSession session) {
-        Cart cart = (Cart) session.getAttribute("cart");
-        if (cart != null) {
-            cart.clearCart();
-        }
-        return "redirect:/confirmationPurchase";
+        return "redirect:/processCheckout";
     }
 }
