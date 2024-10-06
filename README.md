@@ -1,6 +1,8 @@
 WESTERN GOVERNORS UNIVERSITY
 D287 – JAVA FRAMEWORKS
 
+PLEASE ACCESS THE dev-environment BRANCH.
+
 Brianna Brockington
 Student ID: 011771757
 README: AutoDepot America
