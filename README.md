@@ -15,6 +15,7 @@ C. Creating Simple Inventory Management System
     Lines: 15-30
     Changes Made: Implementing controller methods to properly display parts and handle inventory.
 
+
 D. 'About' Page
 
     File: about.html
