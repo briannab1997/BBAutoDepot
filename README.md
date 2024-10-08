@@ -1,6 +1,8 @@
 WESTERN GOVERNORS UNIVERSITY
 D287 – JAVA FRAMEWORKS
 
+PLEASE ACCESS THE dev-environment BRANCH.
+
 Brianna Brockington
 Student ID: 011771757
 README: AutoDepot America
@@ -14,6 +16,7 @@ C. Creating Simple Inventory Management System
     File: MainScreenController.java
     Lines: 15-30
     Changes Made: Implementing controller methods to properly display parts and handle inventory.
+
 
 D. 'About' Page
 
