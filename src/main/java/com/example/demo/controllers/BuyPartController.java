@@ -28,20 +28,21 @@ public class BuyPartController {
 
         Part part = partService.findById(partID);
         if (part != null) {
-            cart.addPart(part);
-            part.setInventory(part.getInventory() - 1);
-            partService.save(part);
+            if (part.getInventory() > 0) {
+                cart.addPart(part);
+                part.setInventory(part.getInventory() - 1);
+                try {
+                    partService.save(part);
+                } catch (IllegalArgumentException e) {
+                    session.setAttribute("errorMessage", e.getMessage());
+                    return "redirect:/mainscreen";
+                }
+            } else {
+                session.setAttribute("errorMessage", "Cannot add to cart. Inventory is 0.");
+                return "redirect:/mainscreen";
+            }
         }
 
         return "redirect:/confirmationaddpart";
-    }
-
-    @PostMapping("/checkout")
-    public String checkout(HttpSession session) {
-        Cart cart = (Cart) session.getAttribute("cart");
-        if (cart != null) {
-            cart.clearCart();
-        }
-        return "redirect:/confirmationPurchase";
     }
 }

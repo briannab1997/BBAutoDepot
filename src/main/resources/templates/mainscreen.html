@@ -32,13 +32,11 @@
           >AutoDepot America</a
         >
       </h1>
-
       <img
         src="https://hips.hearstapps.com/hmg-prod/images/2024-maserati-grancabrio-folgore-118-667af1e0df952.jpg"
-        alt="Maserati Grancabrio"
+        alt="Maserati Grancabrio driving along mountainside."
         class="header-image"
       />
-
       <h2>Parts</h2>
       <form th:action="@{/mainscreen}" method="get" class="mb-3">
         <input
@@ -48,13 +46,20 @@
           placeholder="Search Parts"
         />
         <button type="submit" class="btn btn-primary mt-2">Search</button>
-        <a th:href="@{/mainscreen}" class="btn btn-secondary mt-2 ms-2"
+        <a
+          th:href="@{/clear(partkeyword=${partkeyword}, productkeyword=${productkeyword})}"
+          class="btn btn-secondary mt-2 ms-2"
           >Clear</a
         >
       </form>
       <div th:if="${partNotFound}" class="alert alert-warning">
         Item not found.
       </div>
+      <div
+        th:if="${session.errorMessage}"
+        class="alert alert-danger"
+        th:text="${session.errorMessage}"
+      ></div>
       <table class="table table-bordered">
         <thead>
           <tr>
@@ -105,7 +110,6 @@
           </tr>
         </tbody>
       </table>
-
       <h2>Products</h2>
       <form th:action="@{/mainscreen}" method="get" class="mb-3">
         <input
@@ -115,13 +119,20 @@
           placeholder="Search Products"
         />
         <button type="submit" class="btn btn-primary mt-2">Search</button>
-        <a th:href="@{/mainscreen}" class="btn btn-secondary mt-2 ms-2"
+        <a
+          th:href="@{/clear(partkeyword=${partkeyword}, productkeyword=${productkeyword})}"
+          class="btn btn-secondary mt-2 ms-2"
           >Clear</a
         >
       </form>
       <div th:if="${productNotFound}" class="alert alert-warning">
         Item not found.
       </div>
+      <div
+        th:if="${session.errorMessage}"
+        class="alert alert-danger"
+        th:text="${session.errorMessage}"
+      ></div>
       <table class="table table-bordered">
         <thead>
           <tr>
@@ -180,7 +191,6 @@
           </tr>
         </tbody>
       </table>
-
       <div class="text-center mt-4">
         <a th:href="@{/cart}" class="btn btn-info me-2">Go to Cart</a>
         <a th:href="@{/about}" class="btn btn-info">About Us</a>
@@ -194,7 +204,6 @@
         >
         <a th:href="@{/products/add}" class="btn btn-success">Add Product</a>
       </div>
-
       <footer style="font-size: 0.7em; text-align: center; margin-top: 20px">
         Image Source:
         <a

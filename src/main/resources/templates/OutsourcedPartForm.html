@@ -11,7 +11,7 @@
   <body>
     <div class="container">
       <h1
-        th:text="${outsourcedpart != null && outsourcedpart.id != null} ? 'Update Outsourced Part' : 'Add Outsourced Part'"
+        th:text="${outsourcedpart != null} ? 'Update Outsourced Part' : 'Add Outsourced Part'"
       ></h1>
       <img
         src="https://di-uploads-pod1.dealerinspire.com/depaulachevy/uploads/2020/12/Mechanic-Grabbung-Parts.jpg"
@@ -132,19 +132,12 @@
           ></div>
         </div>
         <button type="submit" class="btn btn-primary">Submit</button>
+        <div
+          th:if="${successMessage}"
+          class="alert alert-success"
+          th:text="${successMessage}"
+        ></div>
       </form>
-      <a th:href="@{/mainscreen}" class="btn btn-secondary mt-3"
-        >Back to Main</a
-      >
-      <footer style="font-size: 0.7em; text-align: center; margin-top: 20px">
-        Image Source:
-        <a
-          href="https://di-uploads-pod1.dealerinspire.com/depaulachevy/uploads/2020/12/Mechanic-Grabbung-Parts.jpg"
-          target="_blank"
-          >Dealer Inspire</a
-        >
-        <p>&copy; 2024, Brianna Brockington</p>
-      </footer>
     </div>
   </body>
 </html>

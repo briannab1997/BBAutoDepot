@@ -20,7 +20,7 @@
         style="max-width: 100%; height: auto"
       />
       <form
-        th:action="${inhousepart.id != null} ? '/updateInhousePart' : '/addInhousePart'"
+        th:action="@{/addInhousePart}"
         th:object="${inhousepart}"
         method="POST"
       >
@@ -133,18 +133,6 @@
         </div>
         <button type="submit" class="btn btn-primary">Submit</button>
       </form>
-      <a th:href="@{/mainscreen}" class="btn btn-secondary mt-3"
-        >Back to Main</a
-      >
-      <footer style="font-size: 0.7em; text-align: center; margin-top: 20px">
-        Image source:
-        <a
-          href="https://di-uploads-pod1.dealerinspire.com/depaulachevy/uploads/2020/12/Mechanic-Grabbung-Parts.jpg"
-          target="_blank"
-          >Dealer Inspire</a
-        >
-        <p>&copy; 2024, Brianna Brockington</p>
-      </footer>
     </div>
   </body>
 </html>

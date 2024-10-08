@@ -50,4 +50,12 @@ public class MainScreenController {
 
         return "mainscreen";
     }
+
+    @GetMapping("/clear")
+    public String clear(HttpSession session) {
+        session.removeAttribute("errorMessage");
+        session.removeAttribute("partkeyword");
+        session.removeAttribute("productkeyword");
+        return "redirect:/mainscreen";
+    }
 }

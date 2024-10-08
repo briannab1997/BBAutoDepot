@@ -31,8 +31,8 @@ public class PartServiceImpl implements PartService {
 
     @Override
     public void save(Part part) {
-        if (part.getInventory() < part.getMinInventory()) {
-            throw new IllegalArgumentException("Inventory cannot be less than the minimum inventory.");
+        if (part.getInventory() < 0) {
+            throw new IllegalArgumentException("Inventory cannot be negative.");
         }
         if (part.getInventory() > part.getMaxInventory()) {
             throw new IllegalArgumentException("Inventory cannot exceed the maximum inventory.");
